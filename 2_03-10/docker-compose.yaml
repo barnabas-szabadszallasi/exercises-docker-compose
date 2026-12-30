@@ -1,0 +1,32 @@
+services:
+  frontend:
+    image: barnabasszabadszallasi/example_frontend:latest
+
+  backend:
+    image: barnabasszabadszallasi/example_backend:latest
+    environment: 
+      REQUEST_ORIGIN: http://localhost:8000
+      REDIS_HOST: redis
+      POSTGRES_HOST: db
+      POSTGRES_PASSWORD: postgres
+
+  redis:
+    image: redis:latest
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./database:/var/lib/postgresql
+
+  nginx:
+    image: nginx
+    ports:
+      - 8000:80
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+
+
+      
